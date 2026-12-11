@@ -1,0 +1,425 @@
+/* Mullion website. Plain CSS, no scripts, nothing loaded from elsewhere.
+
+   Its identity is Mullion's own: headings in the serif the boot screen's
+   wordmark is drawn in, push buttons and window chrome in the measured 3.1
+   values, and a groove under each heading that echoes the boot screen's
+   progress bar. Measured chrome: a 4 px frame (black, 2 px face, black), an
+   18 px navy caption with a black rule under it, 18 px boxes separated by
+   one black line; minimise and maximise raised, the system box flat. */
+
+@font-face {
+  font-family: "Mullion Serif";
+  src: url("fonts/mullion-serif-bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --paper: #ffffff;
+  --paper-2: #f2f2f0;
+  --ink: #141414;
+  --muted: #4a4a4a;
+  --line: rgba(20, 20, 20, 0.16);
+  --navy: #000080;
+  --link: #000080;
+  --face: #c0c0c0;
+  --shadow: #808080;
+  --code-bg: #141414;
+  --code-ink: #f0f0ee;
+  --serif: "Mullion Serif", "Liberation Serif", "Times New Roman", Times, serif;
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans",
+          "Helvetica Neue", Arial, sans-serif;
+  --mono: ui-monospace, "Cascadia Mono", "SF Mono", Menlo, Consolas,
+          "Liberation Mono", "DejaVu Sans Mono", monospace;
+  color-scheme: light;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 17px/1.6 var(--sans);
+  -webkit-text-size-adjust: 100%;
+}
+
+a { color: var(--link); text-underline-offset: 0.15em; }
+a:hover { text-decoration-thickness: 2px; }
+img { max-width: 100%; height: auto; }
+code, pre { font-family: var(--mono); }
+code { font-size: 0.92em; background: var(--paper-2); padding: 0.05em 0.3em; border-radius: 3px; }
+p code, li code { overflow-wrap: anywhere; }
+
+.wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+
+/* ---------------------------------------------------------------- header */
+
+.top { border-bottom: 1px solid var(--line); }
+.top .wrap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 60px;
+  flex-wrap: wrap;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font: 700 22px/1 var(--serif);
+  color: var(--ink);
+  text-decoration: none;
+}
+.brand img { width: 30px; height: 30px; }
+.top nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 20px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 15px;
+}
+.top nav a { color: var(--muted); text-decoration: none; }
+.top nav a:hover { color: var(--ink); text-decoration: underline; }
+
+/* ------------------------------------------------------------------ hero */
+
+.hero { text-align: center; padding: 64px 0 8px; }
+.wordmark {
+  display: inline-flex;
+  align-items: center;
+  gap: clamp(16px, 3vw, 32px);
+  margin: 0;
+}
+.wordmark img { width: clamp(72px, 11vw, 124px); height: auto; }
+.wordmark span {
+  font: 700 clamp(3.4rem, 10vw, 6.6rem)/1 var(--serif);
+  letter-spacing: -0.01em;
+}
+.wordmark sup {
+  font: 700 0.42em/1 var(--serif);
+  color: var(--navy);
+  vertical-align: baseline;
+  margin-left: 0.18em;
+}
+.tagline {
+  font-size: clamp(1.15rem, 2.3vw, 1.45rem);
+  color: var(--muted);
+  margin: 18px 0 26px;
+}
+.hero .lead {
+  max-width: 62ch;
+  margin: 0 auto;
+  font-size: 18px;
+}
+
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px;
+  margin: 30px 0 48px;
+}
+.hero-shot { max-width: 806px; margin: 0 auto; text-align: left; }
+
+/* 3.1 push buttons: black outline, raised bevel; the default one has a
+   heavier outline, as a dialog's default button did */
+.btn {
+  display: inline-block;
+  padding: 9px 20px 10px;
+  background: var(--face);
+  color: #000;
+  border: 1px solid #000;
+  border-radius: 3px;
+  box-shadow: inset -2px -2px var(--shadow), inset 1px 1px #fff;
+  font: 600 15px/1.2 var(--sans);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.btn:hover { text-decoration: underline; text-underline-offset: 0.2em; }
+.btn:active { box-shadow: inset 1px 1px var(--shadow); padding: 10px 19px 9px 21px; }
+.btn.default { border-width: 2px; padding: 8px 19px 9px; }
+.btn.default:active { padding: 9px 18px 8px 20px; }
+.btn small { font-weight: 400; }
+
+/* the four figures under the hero */
+.facts {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px;
+  margin: 64px 0 0;
+  padding: 0;
+  list-style: none;
+  text-align: center;
+}
+.facts b {
+  display: block;
+  font: 700 clamp(2.2rem, 4.5vw, 3rem)/1.1 var(--serif);
+  color: var(--navy);
+}
+.facts span { font-size: 15px; color: var(--muted); }
+
+/* -------------------------------------------------------------- sections */
+
+h2 {
+  font: 700 clamp(2.1rem, 4.4vw, 2.9rem)/1.1 var(--serif);
+  margin: 104px 0 36px;
+}
+/* the groove: the boot screen's progress bar, small */
+h2::after {
+  content: "";
+  display: block;
+  width: 72px;
+  height: 9px;
+  margin-top: 16px;
+  background: var(--face);
+  border: 1px solid #000;
+  box-shadow: inset 1px 1px var(--shadow);
+}
+h3 {
+  font: 700 25px/1.2 var(--serif);
+  margin: 0 0 10px;
+}
+.intro { font-size: 18px; max-width: 66ch; margin-top: -8px; }
+
+.split {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: 48px;
+  align-items: center;
+}
+.split > * { min-width: 0; }
+.split.even { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; }
+.split.flip > :first-child { order: 2; }
+.split p { color: var(--muted); }
+.block { margin-bottom: 72px; }
+
+/* ------------------------------------------------- 3.1 window chrome */
+
+.win {
+  border: 1px solid #000;
+  background: var(--face);
+  padding: 2px;
+}
+.win > .in { border: 1px solid #000; background: var(--face); }
+.cap {
+  display: flex;
+  height: 19px;               /* 18 px caption + 1 px black rule */
+  background: var(--navy);
+  border-bottom: 1px solid #000;
+  color: #fff;
+  font: 700 13px/18px var(--sans);
+}
+.cap .t {
+  flex: 1;
+  text-align: center;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  padding: 0 6px;
+}
+.cap .sys, .cap .bx {
+  flex: none;
+  width: 19px;
+  height: 18px;
+  background-color: var(--face);
+  background-repeat: no-repeat;
+}
+.cap .sys {
+  border-right: 1px solid #000;
+  background-position: 2px 7px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='4' shape-rendering='crispEdges'%3E%3Crect width='13' height='3' fill='%23000'/%3E%3Crect x='1' y='1' width='11' height='1' fill='%23fff'/%3E%3Crect x='1' y='3' width='13' height='1' fill='%23808080'/%3E%3Crect x='13' y='1' width='1' height='3' fill='%23808080'/%3E%3C/svg%3E");
+}
+.cap .bx {
+  border-left: 1px solid #000;
+  box-shadow: inset -2px -2px var(--shadow), inset 1px 1px #fff;
+}
+.cap .min {
+  background-position: 5px 7px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='7' height='4' shape-rendering='crispEdges' fill='%23000'%3E%3Crect width='7' height='1'/%3E%3Crect x='1' y='1' width='5' height='1'/%3E%3Crect x='2' y='2' width='3' height='1'/%3E%3Crect x='3' y='3' width='1' height='1'/%3E%3C/svg%3E");
+}
+.cap .max {
+  background-position: 5px 6px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='7' height='4' shape-rendering='crispEdges' fill='%23000'%3E%3Crect x='3' width='1' height='1'/%3E%3Crect x='2' y='1' width='3' height='1'/%3E%3Crect x='1' y='2' width='5' height='1'/%3E%3Crect y='3' width='7' height='1'/%3E%3C/svg%3E");
+}
+.win img { display: block; width: 100%; height: auto; }
+
+figure { margin: 0; }
+figcaption {
+  font-size: 14px;
+  color: var(--muted);
+  margin-top: 10px;
+  line-height: 1.45;
+}
+
+/* --------------------------------------------------------------- gallery */
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 30px 24px;
+}
+.gallery a { display: block; }
+.gallery img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: contain;
+  background: var(--face);
+  border: 1px solid #000;
+}
+.gallery a:hover img { outline: 3px solid var(--navy); outline-offset: 2px; }
+.gallery figcaption b { color: var(--ink); }
+.gallery-note { color: var(--muted); font-size: 15px; margin-top: 30px; }
+.mark { color: var(--navy); font-weight: 700; }
+
+/* --------------------------------------------------------------- download */
+
+.cards {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  margin-bottom: 56px;
+}
+.card {
+  border: 1px solid var(--line);
+  border-top: 4px solid var(--navy);
+  padding: 22px 24px 26px;
+  background: var(--paper);
+}
+.card.alt { border-top-color: var(--face); }
+.card h3 { font: 700 20px/1.3 var(--mono); margin-bottom: 4px; }
+.card .what { font-weight: 650; margin: 0 0 8px; }
+.card p { color: var(--muted); margin: 0 0 20px; font-size: 16px; }
+
+ol.steps {
+  list-style: none;
+  counter-reset: step;
+  padding: 0;
+  margin: 0 0 8px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 28px;
+}
+ol.steps li { counter-increment: step; color: var(--muted); font-size: 16px; }
+ol.steps li::before {
+  content: counter(step);
+  display: block;
+  font: 700 34px/1 var(--serif);
+  color: var(--navy);
+  margin-bottom: 8px;
+}
+ol.steps b { color: var(--ink); }
+
+h4 { font: 700 21px/1.25 var(--serif); margin: 40px 0 12px; }
+
+pre {
+  background: var(--code-bg);
+  color: var(--code-ink);
+  padding: 16px 18px;
+  overflow-x: auto;
+  font-size: 14px;
+  line-height: 1.55;
+  margin: 0 0 16px;
+  border-radius: 0;
+}
+pre code { background: none; padding: 0; font-size: inherit; }
+.note { color: var(--muted); font-size: 16px; margin: 20px 0; }
+.note strong { color: var(--ink); }
+
+/* ------------------------------------------------------- how it works */
+
+.diagram {
+  background: var(--paper-2);
+  color: var(--ink);
+  font-size: 13.5px;
+  margin-bottom: 28px;
+}
+.how p { color: var(--muted); margin-top: 0; }
+.how h3 { margin-top: 8px; }
+
+/* ---------------------------------------------------------- hardware */
+
+.spec { width: 100%; border-collapse: collapse; font-size: 15.5px; }
+.spec th, .spec td {
+  text-align: left;
+  vertical-align: top;
+  padding: 10px 14px 10px 0;
+  border-bottom: 1px solid var(--line);
+}
+.spec tbody th { font-weight: 650; white-space: nowrap; }
+.spec td { color: var(--muted); }
+
+ul.plain { padding-left: 1.1em; color: var(--muted); }
+ul.plain li { margin-bottom: 8px; }
+ul.plain b { color: var(--ink); }
+
+/* -------------------------------------------------------------- FAQ */
+
+.faq {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 36px 48px;
+  margin: 0;
+}
+.faq dt { font: 700 21px/1.3 var(--serif); margin-bottom: 8px; }
+.faq dd { margin: 0; color: var(--muted); }
+
+/* ------------------------------------------------------------ footer */
+
+footer {
+  margin-top: 112px;
+  background: var(--paper-2);
+  padding: 40px 0 48px;
+  font-size: 14.5px;
+  color: var(--muted);
+}
+footer .cols {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 32px;
+}
+footer h5 { margin: 0 0 8px; color: var(--ink); font: 700 17px/1.3 var(--serif); }
+footer ul { list-style: none; padding: 0; margin: 0; }
+footer li { margin-bottom: 4px; }
+footer .fine { margin: 28px 0 0; font-size: 13px; }
+
+/* ------------------------------------------------------------ dark */
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #121212;
+    --paper-2: #1d1d1d;
+    --ink: #ececea;
+    --muted: #b4b4b0;
+    --line: rgba(236, 236, 234, 0.18);
+    --link: #9db0ff;
+    --code-bg: #000000;
+    color-scheme: dark;
+  }
+  .facts b, ol.steps li::before, .mark { color: #9db0ff; }
+  .wordmark sup { color: #8a9cff; }
+  .card { border-top-color: #4d5fd6; }
+  /* the push buttons, window chrome and screenshots keep their 1993 colours */
+}
+
+/* ------------------------------------------------------------ narrow */
+
+@media (max-width: 860px) {
+  .split, .split.even, .cards, ol.steps, .faq, footer .cols { grid-template-columns: minmax(0, 1fr); }
+  .split.flip > :first-child { order: 0; }
+  .split { gap: 26px; }
+  .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 16px; }
+  h2 { margin-top: 76px; }
+  .hero { padding-top: 44px; }
+}
+@media (max-width: 560px) {
+  body { font-size: 16px; }
+  .wrap { padding: 0 16px; }
+  .top nav ul { gap: 2px 14px; font-size: 14px; }
+}

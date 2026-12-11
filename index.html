@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mullion: 16-bit Windows programs, natively, on a 64-bit kernel</title>
+<meta name="description" content="Mullion is a clean-room, bootable reimplementation of the Windows 3.1 runtime. It runs unmodified 16-bit Windows programs natively on PCs from 2011 to today, inside a desktop rebuilt pixel for pixel. Open source, MIT licence, no telemetry.">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="img/emblem.png" type="image/png">
+<link rel="preload" href="fonts/mullion-serif-bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="./"><img src="img/emblem.png" alt="" width="30" height="30">Mullion</a>
+    <nav aria-label="Sections">
+      <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#screenshots">Screenshots</a></li>
+        <li><a href="#download">Download</a></li>
+        <li><a href="#inside">Inside</a></li>
+        <li><a href="#hardware">Hardware</a></li>
+        <li><a href="#privacy">Privacy</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<section class="hero">
+  <div class="wrap">
+    <h1 class="wordmark"><img src="img/emblem.png" alt="" width="124" height="124"><span>Mullion<sup>3.x</sup></span></h1>
+    <p class="tagline">16-bit Windows programs, natively, on a 64-bit kernel.</p>
+    <p class="lead">A clean-room, bootable reimplementation of the Windows&nbsp;3.1 runtime. Unmodified 16-bit programs run directly on the processor &mdash; no emulator &mdash; inside a desktop rebuilt pixel for pixel from measurements of the original, on PCs from 2011 to today.</p>
+
+    <div class="buttons">
+      <a class="btn default" href="#download">Download</a>
+      <a class="btn" href="https://github.com/MullionOS/mullion">Source code</a>
+      <a class="btn" href="https://github.com/MullionOS/mullion/issues">Report a problem</a>
+    </div>
+
+    <figure class="hero-shot">
+      <div class="win"><div class="in">
+        <div class="cap"><span class="sys"></span><span class="t">Mullion - File Manager</span><span class="bx min"></span><span class="bx max"></span></div>
+        <img src="img/20-filemgr.png" width="800" height="600" alt="Mullion's File Manager: a directory tree beside a file list, with a toolbar, drive bar and status line, in the grey and navy of 1993.">
+      </div></div>
+      <figcaption>File Manager, written for Mullion, reading a FAT16 volume.</figcaption>
+    </figure>
+
+    <ul class="facts">
+      <li><b>800+</b><span>Win16 entry points implemented</span></li>
+      <li><b>14</b><span>applications written as real Win16 programs</span></li>
+      <li><b>2011&rarr;</b><span>the oldest PCs it is built for</span></li>
+      <li><b>0</b><span>bytes of telemetry, ever</span></li>
+    </ul>
+  </div>
+</section>
+
+<section id="about">
+  <div class="wrap">
+    <h2>What Mullion is</h2>
+
+    <div class="split block">
+      <div>
+        <h3>A 3.1 desktop, written from scratch</h3>
+        <p>KERNEL, USER and GDI, Program Manager and File Manager, and the accessories &mdash; Notepad, Write, Paintbrush, Calculator, Clock, Cardfile, Character Map, Terminal, Recorder, Solitaire, Minesweeper, Help, Control Panel and the MS-DOS Prompt &mdash; are each written for Mullion in the original's image.</p>
+        <p>The frame, caption, buttons, menus and colours were corrected band by band against captures of the original. If it did not look like that in 1993, it is a bug.</p>
+      </div>
+      <figure>
+        <div class="win"><div class="in">
+          <div class="cap"><span class="sys"></span><span class="t">Mullion - Solitaire</span><span class="bx min"></span><span class="bx max"></span></div>
+          <img src="img/17-sol.png" width="800" height="600" loading="lazy" alt="Mullion's own Solitaire: a Klondike game on a green table, with a deck drawn for the project.">
+        </div></div>
+        <figcaption>Solitaire, a Win16 program written for Mullion, with a deck of its own.</figcaption>
+      </figure>
+    </div>
+
+    <div class="split flip block">
+      <div>
+        <h3>Real 16-bit programs, natively</h3>
+        <p>Unmodified NE executables load and run on the processor itself, in 16-bit protected mode under a 64-bit kernel, across KERNEL, USER, GDI, MMSYSTEM, COMMDLG, SHELL, OLE and more.</p>
+        <p>Programs written for Windows&nbsp;3.x in the 1990s run on it &mdash; Microsoft's own accessories, Word&nbsp;6 and Excel&nbsp;5, Netscape&nbsp;1.0 and Acrobat&nbsp;2.0 among them &mdash; from copies you supply. None of them ships with Mullion.</p>
+      </div>
+      <figure>
+        <div class="win"><div class="in">
+          <div class="cap"><span class="sys"></span><span class="t">Mullion - Acrobat Exchange</span><span class="bx min"></span><span class="bx max"></span></div>
+          <img src="img/30-acrobat.png" width="800" height="600" loading="lazy" alt="Adobe Acrobat Exchange 2.0, a 16-bit program from 1994, showing its online guide on Mullion.">
+        </div></div>
+        <figcaption>Acrobat Exchange 2.0, installed from its own disks, with Mullion standing in for Adobe Type Manager.</figcaption>
+      </figure>
+    </div>
+
+    <div class="split block">
+      <div>
+        <h3>DOS games, too</h3>
+        <p>32-bit DOS games run natively, with Mullion as their DOS extender: DOOM and Descent play full screen with Sound Blaster effects and AdLib music. Real-mode programs &mdash; Commander Keen, Wolfenstein&nbsp;3D, Prince of Persia, SimCity&nbsp;2000 &mdash; run in an 8086 interpreter checked instruction by instruction against the real processor.</p>
+      </div>
+      <figure>
+        <div class="win"><div class="in">
+          <div class="cap"><span class="sys"></span><span class="t">Mullion - MS-DOS Prompt</span><span class="bx min"></span><span class="bx max"></span></div>
+          <img src="img/18-keen.png" width="800" height="600" loading="lazy" alt="Commander Keen running full screen in EGA colours.">
+        </div></div>
+        <figcaption>Commander Keen, interpreted, in EGA mode 0Dh. Games are not included.</figcaption>
+      </figure>
+    </div>
+
+    <div class="split flip block">
+      <div>
+        <h3>Modern underneath</h3>
+        <p>The look is 1993; the plumbing need not be. AHCI, NVMe and USB storage; FAT, exFAT, NTFS and ISO&nbsp;9660; Ethernet and Intel Wi-Fi; TCP and TLS&nbsp;1.3; printing to PDF or to a network printer; HD Audio. A Linux system-call layer runs ordinary modern programs too.</p>
+        <p>The stick updates itself from signed releases, and falls back to the previous system by itself if an update does not start.</p>
+      </div>
+      <figure>
+        <div class="win"><div class="in">
+          <div class="cap"><span class="sys"></span><span class="t">Mullion - Control Panel</span><span class="bx min"></span><span class="bx max"></span></div>
+          <img src="img/24-update-progress.png" width="800" height="600" loading="lazy" alt="Control Panel's Updates applet installing a signed release, with a progress gauge.">
+        </div></div>
+        <figcaption>The Updates applet installing a release into the spare slot.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section id="screenshots">
+  <div class="wrap">
+    <h2>Screenshots</h2>
+    <p class="intro">Every picture was taken of Mullion running. Most show programs written for the project; the ones marked <span class="mark">*</span> show other people's programs running unmodified, as a record of compatibility.</p>
+
+    <div class="gallery">
+      <figure><a href="img/crop/17-write.png"><img src="img/crop/17-write.png" loading="lazy" alt="Write with a formatted document"></a><figcaption><b>Write</b>, reading and writing .WRI files.</figcaption></figure>
+      <figure><a href="img/crop/17-calc.png"><img src="img/crop/17-calc.png" loading="lazy" alt="Calculator"></a><figcaption><b>Calculator</b>, on the x87 through the Win16 thunks.</figcaption></figure>
+      <figure><a href="img/crop/17-pbrush.png"><img src="img/crop/17-pbrush.png" loading="lazy" alt="Paintbrush"></a><figcaption><b>Paintbrush</b>, written for Mullion.</figcaption></figure>
+      <figure><a href="img/crop/17-winmine.png"><img src="img/crop/17-winmine.png" loading="lazy" alt="Minesweeper"></a><figcaption><b>Minesweeper</b>, the same window size as the original, to the pixel.</figcaption></figure>
+      <figure><a href="img/crop/17-cardfile.png"><img src="img/crop/17-cardfile.png" loading="lazy" alt="Cardfile"></a><figcaption><b>Cardfile</b>, saving decks byte for byte as the original did.</figcaption></figure>
+      <figure><a href="img/crop/17-terminal-vt100.png"><img src="img/crop/17-terminal-vt100.png" loading="lazy" alt="Terminal showing a VT100 screen"></a><figcaption><b>Terminal</b>, emulating a VT100 over a serial port.</figcaption></figure>
+      <figure><a href="img/crop/17-charmap.png"><img src="img/crop/17-charmap.png" loading="lazy" alt="Character Map"></a><figcaption><b>Character Map</b>.</figcaption></figure>
+      <figure><a href="img/crop/17-winhelp.png"><img src="img/crop/17-winhelp.png" loading="lazy" alt="Help"></a><figcaption><b>Help</b>, reading the 3.1 .HLP format.</figcaption></figure>
+      <figure><a href="img/crop/19-printman.png"><img src="img/crop/19-printman.png" loading="lazy" alt="Print Manager"></a><figcaption><b>Print Manager</b>, queueing for a network printer.</figcaption></figure>
+      <figure><a href="img/crop/18-dosprompt.png"><img src="img/crop/18-dosprompt.png" loading="lazy" alt="MS-DOS Prompt"></a><figcaption><b>MS-DOS Prompt</b>, over the real file system.</figcaption></figure>
+      <figure><a href="img/18-doom.png"><img src="img/18-doom.png" loading="lazy" alt="DOOM"></a><figcaption><b>DOOM</b> <span class="mark">*</span>, native, with Mullion as its DOS/4GW.</figcaption></figure>
+      <figure><a href="img/crop/16-pbrush.png"><img src="img/crop/16-pbrush.png" loading="lazy" alt="Microsoft Paintbrush running on Mullion"></a><figcaption>Microsoft's own <b>Paintbrush</b> <span class="mark">*</span>, unmodified.</figcaption></figure>
+    </div>
+    <p class="gallery-note">Programs marked <span class="mark">*</span> are not part of Mullion and are not distributed with it. More than a hundred screenshots, one or more per milestone, are in <a href="https://github.com/MullionOS/mullion/tree/main/docs/screenshots">the repository</a>.</p>
+  </div>
+</section>
+
+<section id="download">
+  <div class="wrap">
+    <h2>Get Mullion</h2>
+    <p class="intro">Two images, from the <a href="https://github.com/MullionOS/mullion/releases/latest">latest release on GitHub</a>. Both contain Mullion's own programs only; sizes and checksums are on the release page.</p>
+
+    <div class="cards">
+      <div class="card">
+        <h3>mullion.img</h3>
+        <p class="what">The updatable stick &mdash; for a PC.</p>
+        <p>The system in two slots, A and B. Updates install into the slot that is not running, and the stick falls back by itself if one does not start. It can also install itself onto a disk inside the machine.</p>
+        <a class="btn default" href="https://github.com/MullionOS/mullion/releases/latest/download/mullion.img">Download mullion.img</a>
+      </div>
+      <div class="card alt">
+        <h3>mullion.iso</h3>
+        <p class="what">The live image &mdash; to look around.</p>
+        <p>Boot it, try it, change nothing. The quickest way to see it, and the easiest image for QEMU and other virtual machines.</p>
+        <a class="btn" href="https://github.com/MullionOS/mullion/releases/latest/download/mullion.iso">Download mullion.iso</a>
+      </div>
+    </div>
+
+    <h3>On a PC</h3>
+    <ol class="steps">
+      <li><b>Download</b> <code>mullion.img</code> (or the ISO, which works the same way on a stick).</li>
+      <li><b>Write it to a USB stick</b> with <a href="https://rufus.ie">Rufus</a> in <b>DD Image</b> mode, with <a href="https://etcher.balena.io">balenaEtcher</a>, or with <code>dd</code> as below. Everything on the stick is erased.</li>
+      <li><b>Boot from the stick.</b> BIOS and UEFI both work; Secure Boot must be off. The boot menu offers several resolutions, debug entries and a full self-test.</li>
+    </ol>
+<pre><code># Linux or macOS: replace sdX with the stick
+sudo dd if=mullion.img of=/dev/sdX bs=4M conv=fsync status=progress</code></pre>
+
+    <h4>In a virtual machine</h4>
+<pre><code>qemu-system-x86_64 -m 512M -cdrom mullion.iso \
+    -netdev user,id=n0 -device e1000,netdev=n0 \
+    -audiodev none,id=a0 -device AC97,audiodev=a0</code></pre>
+    <p class="note">For the stick image, use <code>-drive file=mullion.img,format=raw</code> in place of <code>-cdrom mullion.iso</code>. Adding <code>-accel kvm</code> on Linux, or <code>-accel whpx</code> on Windows, makes it much faster.</p>
+
+    <p class="note"><strong>Your own programs and games:</strong> copy them onto a FAT or exFAT drive &mdash; or onto the stick's <code>MULLIONLOG</code> partition, which is drive C: &mdash; from media you own.</p>
+  </div>
+</section>
+
+<section id="inside">
+  <div class="wrap">
+    <h2>Inside</h2>
+
+    <div class="split even how">
+      <div>
+        <h3>Long mode can run 16-bit code</h3>
+        <p>64-bit Windows dropped 16-bit programs, and the usual explanation is that a 64-bit processor cannot run them. It can: long mode's compatibility sub-mode runs 16-bit protected-mode segments with segmentation enforced. So Mullion's kernel is 64-bit and Win16 code runs at ring&nbsp;3 out of LDT descriptors, on the real processor. That was proved first by a standalone experiment &mdash; under QEMU, under KVM and on bare metal &mdash; and then became the kernel.</p>
+        <h3>Generated from specifications</h3>
+        <p>The API's entry points are declared in plain-text spec files, and the 16-bit stubs and dispatch tables are generated from them at build time. Each call crosses into the 64-bit kernel, where KERNEL, USER and GDI are written in C.</p>
+      </div>
+      <div>
+<pre class="diagram"><code>  Win16 program  (ring 3, 16-bit protected mode)
+        |  far call into a generated thunk
+        v
+  INT 30h --&gt; 64-bit kernel: KERNEL / USER / GDI
+        |
+        +--&gt; window manager, GDI, message queues
+        +--&gt; VFS --&gt; FAT / exFAT / NTFS / ISO
+        |            --&gt; AHCI / NVMe / USB
+        +--&gt; sound, network, TLS, printing,
+             DOS extender and interpreter</code></pre>
+        <h3>Clean room</h3>
+        <p>Written from public documentation and from black-box observation of programs running on it. No Microsoft source code, binaries, fonts, icons, cursors or bitmaps. The system font and every icon are drawn as readable art in generators in the repository, so anyone can see that each pixel was made here.</p>
+        <h3>Measured, not remembered</h3>
+        <p>Where a value was not known for certain, it was measured &mdash; from captures, from the display drivers' own bitmaps, from a program's own drawing calls &mdash; and recorded as measured or as still unverified.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="hardware">
+  <div class="wrap">
+    <h2>Hardware</h2>
+    <p class="intro">Mullion targets PCs from <strong>2011 (Sandy Bridge) to the present</strong>, and virtual machines. It asks the machine what it has rather than assuming.</p>
+
+    <div class="split even">
+      <div>
+        <h3>Where it has run</h3>
+        <ul class="plain">
+          <li><b>Sandy Bridge and Skylake notebooks</b>, booted from USB sticks under BIOS and UEFI, and installed onto their own disks.</li>
+          <li><b>QEMU</b>, with and without KVM, on BIOS and UEFI firmware.</li>
+        </ul>
+        <p class="note">Hardware support grows fastest of anything in the project. If it does not boot on yours, a report with the boot log is the most useful thing you can send.</p>
+      </div>
+      <table class="spec">
+        <tbody>
+          <tr><th scope="row">Processor</th><td>x86-64 with SSE2; AVX, XSAVE, NX and SMEP used where present</td></tr>
+          <tr><th scope="row">Firmware</th><td>BIOS and UEFI (Secure Boot off)</td></tr>
+          <tr><th scope="row">Display</th><td>VBE and GOP framebuffers, virtio-gpu; whole-number scaling up to 3&times;</td></tr>
+          <tr><th scope="row">Storage</th><td>AHCI (SATA), NVMe, legacy ATA, USB sticks</td></tr>
+          <tr><th scope="row">USB</th><td>xHCI and EHCI, hubs, keyboards and mice</td></tr>
+          <tr><th scope="row">Input</th><td>PS/2 keyboard, mouse and touchpad; USB HID</td></tr>
+          <tr><th scope="row">Network</th><td>Intel e1000; Intel Wi-Fi (e.g. Centrino 6205, Wireless 8260)</td></tr>
+          <tr><th scope="row">Sound</th><td>Intel HD Audio, AC'97</td></tr>
+          <tr><th scope="row">Printing</th><td>PDF to file; IPP network printers</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section id="privacy">
+  <div class="wrap">
+    <h2>Privacy and updates</h2>
+    <div class="split even how">
+      <div>
+        <h3>No telemetry, ever</h3>
+        <p>An update check is one HTTPS request for the latest release's manifest, identified only as &ldquo;Mullion&rdquo; &mdash; no version, no machine, no identifier. Checking can be set to install, to ask first, or to stay off, in Control Panel. Error reports are written to the stick for you to read and attach by hand; nothing is ever sent.</p>
+        <p>This website is the same: no cookies, no scripts, no analytics, nothing loaded from anywhere else.</p>
+      </div>
+      <div>
+        <h3>Signed updates</h3>
+        <p>Releases are signed with an Ed25519 key kept offline. A release is believed only if its manifest's signature verifies, every file matches its SHA-256, the version is newer and the manifest has not expired. A release that does not reach the desktop is never confirmed, and the previous system boots again by itself.</p>
+        <p>Saved Wi-Fi passwords are kept encrypted, unlocked by a logon password only you know.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <h2>Questions</h2>
+    <dl class="faq">
+      <div>
+        <dt>Is this Windows?</dt>
+        <dd>No. Mullion is an independent reimplementation that runs programs written for Windows&nbsp;3.x. It contains no Microsoft code, and it is not affiliated with, endorsed by or sponsored by Microsoft. Where its own interface would have named the system, it says Mullion.</dd>
+      </div>
+      <div>
+        <dt>Do I need a copy of Windows&nbsp;3.1?</dt>
+        <dd>No. Mullion boots on its own and comes with its own desktop and programs. If you own copies of 1990s Windows programs or DOS games, you can copy them onto a drive and run them.</dd>
+      </div>
+      <div>
+        <dt>Is there an emulator in it?</dt>
+        <dd>Not for Windows programs: they run directly on the processor. Only real-mode DOS code, which a 64-bit processor cannot run at all, goes through an 8086 interpreter.</dd>
+      </div>
+      <div>
+        <dt>Can I install it on a computer?</dt>
+        <dd>Yes. Boot from <code>mullion.img</code> and use <em>Install Mullion</em> in Program Manager's Main group. It takes a whole disk, which is erased, and the installed system updates itself as the stick does.</dd>
+      </div>
+      <div>
+        <dt>How finished is it?</dt>
+        <dd>It is a working system and a work in progress. The desktop, its programs and much of the Win16 API are in daily use, under emulation and on real notebooks. It has rough edges, and hardware outside what is listed above may not boot.</dd>
+      </div>
+      <div>
+        <dt>How can I help?</dt>
+        <dd>Reports from real hardware help most: every boot writes a log to the stick's <code>MULLIONLOG</code> partition, and attaching it to an issue is the single most useful thing a report can contain. See <a href="https://github.com/MullionOS/mullion/blob/main/CONTRIBUTING.md">CONTRIBUTING.md</a> for sending a change, and <a href="https://github.com/MullionOS/mullion/blob/main/SECURITY.md">SECURITY.md</a> for reporting a security problem privately.</dd>
+      </div>
+      <div>
+        <dt>Why &ldquo;Mullion&rdquo;?</dt>
+        <dd>A mullion is the bar that divides the panes of a window.</dd>
+      </div>
+    </dl>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <h5>Mullion</h5>
+        <p>A clean-room, bootable reimplementation of the Windows&nbsp;3.1 runtime. An educational and preservation project, released under the MIT licence.</p>
+      </div>
+      <div>
+        <h5>Project</h5>
+        <ul>
+          <li><a href="https://github.com/MullionOS/mullion">Source code</a></li>
+          <li><a href="https://github.com/MullionOS/mullion/releases">Releases</a></li>
+          <li><a href="https://github.com/MullionOS/mullion/issues">Issues</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>Documents</h5>
+        <ul>
+          <li><a href="https://github.com/MullionOS/mullion/blob/main/CONTRIBUTING.md">Contributing</a></li>
+          <li><a href="https://github.com/MullionOS/mullion/blob/main/SECURITY.md">Security</a></li>
+          <li><a href="https://github.com/MullionOS/mullion/blob/main/LICENSE">Licence</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="fine">Microsoft, Windows and MS-DOS are trademarks of Microsoft Corporation. Mullion is an independent project and is not affiliated with, endorsed by or sponsored by Microsoft. Programs and games shown running on Mullion belong to their owners and are not distributed with it. Headings are set in a subset of Liberation Serif, under the SIL Open Font License. This page sets no cookies, runs no scripts and loads nothing from any other site.</p>
+  </div>
+</footer>
+
+</body>
+</html>
