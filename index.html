@@ -52,7 +52,7 @@
     </figure>
 
     <ul class="facts">
-      <li><b>800+</b><span>Win16 entry points implemented</span></li>
+      <li><b>900+</b><span>Win16 entry points implemented</span></li>
       <li><b>14</b><span>applications written as real Win16 programs</span></li>
       <li><b>2011&rarr;</b><span>the oldest PCs it is built for</span></li>
       <li><b>0</b><span>bytes of telemetry, ever</span></li>
@@ -81,23 +81,24 @@
 
     <div class="split flip block">
       <div>
-        <h3>Real 16-bit programs, natively</h3>
-        <p>Unmodified NE executables load and run on the processor itself, in 16-bit protected mode under a 64-bit kernel, across KERNEL, USER, GDI, MMSYSTEM, COMMDLG, SHELL, OLE and more.</p>
-        <p>Programs written for Windows&nbsp;3.x in the 1990s run on it &mdash; Microsoft's own accessories, Word&nbsp;6 and Excel&nbsp;5, Netscape&nbsp;1.0 and Acrobat&nbsp;2.0 among them &mdash; from copies you supply. None of them ships with Mullion.</p>
+        <h3>Real programs, natively</h3>
+        <p>Unmodified NE executables load and run on the processor itself, in 16-bit protected mode under a 64-bit kernel, across KERNEL, USER, GDI, MMSYSTEM, COMMDLG, SHELL, OLE and more. Some 32-bit programs run too, the way Windows&nbsp;3.1 ran them through Win32s.</p>
+        <p>Programs written for Windows&nbsp;3.x in the 1990s run on it &mdash; Microsoft's own accessories, Word&nbsp;6 and Excel&nbsp;5, Netscape&nbsp;1.0, Visual Basic&nbsp;3 programs and Photoshop&nbsp;3 among them &mdash; from copies you supply. None of them ships with Mullion.</p>
       </div>
       <figure>
         <div class="win"><div class="in">
-          <div class="cap"><span class="sys"></span><span class="t">Mullion - Acrobat Exchange</span><span class="bx min"></span><span class="bx max"></span></div>
-          <img src="img/30-acrobat.png" width="800" height="600" loading="lazy" alt="Adobe Acrobat Exchange 2.0, a 16-bit program from 1994, showing its online guide on Mullion.">
+          <div class="cap"><span class="sys"></span><span class="t">Mullion - Adobe Photoshop</span><span class="bx min"></span><span class="bx max"></span></div>
+          <img src="img/36-photoshop-filter-menu.png" width="800" height="600" loading="lazy" alt="Adobe Photoshop 3 on Mullion with its Filter menu open and the Distort submenu beside it.">
         </div></div>
-        <figcaption>Acrobat Exchange 2.0, installed from its own disks, with Mullion standing in for Adobe Type Manager.</figcaption>
+        <figcaption>Photoshop 3, a 32-bit program written for Win32s, with its plug-in filters. Not included.</figcaption>
       </figure>
     </div>
 
     <div class="split block">
       <div>
-        <h3>DOS games, too</h3>
-        <p>32-bit DOS games run natively, with Mullion as their DOS extender: DOOM and Descent play full screen with Sound Blaster effects and AdLib music. Real-mode programs &mdash; Commander Keen, Wolfenstein&nbsp;3D, Prince of Persia, SimCity&nbsp;2000 &mdash; run in an 8086 interpreter checked instruction by instruction against the real processor.</p>
+        <h3>Games and films, too</h3>
+        <p>32-bit DOS games run natively, with Mullion as their DOS extender: DOOM and Descent play full screen with Sound Blaster effects and AdLib music. Real-mode programs &mdash; Commander Keen, Wolfenstein&nbsp;3D, Prince of Persia &mdash; run in an 8086 interpreter checked instruction by instruction against the real processor.</p>
+        <p>Windows games written for WinG run as well, SimCity&nbsp;2000 among them, and Video for Windows films play with their sound.</p>
       </div>
       <figure>
         <div class="win"><div class="in">
@@ -111,7 +112,8 @@
     <div class="split flip block">
       <div>
         <h3>Modern underneath</h3>
-        <p>The look is 1993; the plumbing need not be. AHCI, NVMe and USB storage; FAT, exFAT, NTFS and ISO&nbsp;9660; Ethernet and Intel Wi-Fi; TCP and TLS&nbsp;1.3; printing to PDF or to a network printer; HD Audio. A Linux system-call layer runs ordinary modern programs too.</p>
+        <p>The look is 1993; the plumbing need not be. Every processor core is used; AHCI, NVMe and hot-plugged USB storage; FAT, exFAT, NTFS and ISO&nbsp;9660; Ethernet and Intel Wi-Fi; TCP and TLS&nbsp;1.3; HD Audio; the power button, battery and lid. A Linux system-call layer runs ordinary modern programs too.</p>
+        <p>File Manager connects to other computers' shared folders over SMB&nbsp;2 and&nbsp;3, and shares its own. Printing goes to a PDF or to a network printer.</p>
         <p>The stick updates itself from signed releases, and falls back to the previous system by itself if an update does not start.</p>
       </div>
       <figure>
@@ -141,8 +143,12 @@
       <figure><a href="img/crop/17-winhelp.png"><img src="img/crop/17-winhelp.png" loading="lazy" alt="Help"></a><figcaption><b>Help</b>, reading the 3.1 .HLP format.</figcaption></figure>
       <figure><a href="img/crop/19-printman.png"><img src="img/crop/19-printman.png" loading="lazy" alt="Print Manager"></a><figcaption><b>Print Manager</b>, queueing for a network printer.</figcaption></figure>
       <figure><a href="img/crop/18-dosprompt.png"><img src="img/crop/18-dosprompt.png" loading="lazy" alt="MS-DOS Prompt"></a><figcaption><b>MS-DOS Prompt</b>, over the real file system.</figcaption></figure>
+      <figure><a href="img/crop/45-share.png"><img src="img/crop/45-share.png" loading="lazy" alt="File Manager's Share Directory dialog"></a><figcaption><b>File Manager</b>, sharing a folder with other computers.</figcaption></figure>
+      <figure><a href="img/crop/41-tasklist.png"><img src="img/crop/41-tasklist.png" loading="lazy" alt="Task List with a processor graph"></a><figcaption><b>Task List</b>, with each processor's load below the 3.1 dialog.</figcaption></figure>
       <figure><a href="img/18-doom.png"><img src="img/18-doom.png" loading="lazy" alt="DOOM"></a><figcaption><b>DOOM</b> <span class="mark">*</span>, native, with Mullion as its DOS/4GW.</figcaption></figure>
       <figure><a href="img/crop/16-pbrush.png"><img src="img/crop/16-pbrush.png" loading="lazy" alt="Microsoft Paintbrush running on Mullion"></a><figcaption>Microsoft's own <b>Paintbrush</b> <span class="mark">*</span>, unmodified.</figcaption></figure>
+      <figure><a href="img/33-sc2k-newcity.png"><img src="img/33-sc2k-newcity.png" loading="lazy" alt="SimCity 2000 starting a new city"></a><figcaption><b>SimCity 2000</b> <span class="mark">*</span>, the Windows version, on Mullion's own WinG.</figcaption></figure>
+      <figure><a href="img/30-acrobat.png"><img src="img/30-acrobat.png" loading="lazy" alt="Acrobat Exchange 2.0 showing its online guide"></a><figcaption><b>Acrobat Exchange 2.0</b> <span class="mark">*</span>, installed from its own disks.</figcaption></figure>
     </div>
     <p class="gallery-note">Programs marked <span class="mark">*</span> are not part of Mullion and are not distributed with it. More than a hundred screenshots, one or more per milestone, are in <a href="https://github.com/MullionOS/mullion/tree/main/docs/screenshots">the repository</a>.</p>
   </div>
@@ -157,7 +163,7 @@
       <div class="card">
         <h3>mullion.img</h3>
         <p class="what">The updatable stick &mdash; for a PC.</p>
-        <p>The system in two slots, A and B. Updates install into the slot that is not running, and the stick falls back by itself if one does not start. It can also install itself onto a disk inside the machine.</p>
+        <p>The system in two slots, A and B. Updates install into the slot that is not running, and the stick falls back by itself if one does not start. Its drive C: grows to fill the stick at the first start. It can also install itself onto a disk inside the machine.</p>
         <a class="btn default" href="https://github.com/MullionOS/mullion/releases/latest/download/mullion.img">Download mullion.img</a>
       </div>
       <div class="card alt">
@@ -183,7 +189,7 @@ sudo dd if=mullion.img of=/dev/sdX bs=4M conv=fsync status=progress</code></pre>
     -audiodev none,id=a0 -device AC97,audiodev=a0</code></pre>
     <p class="note">For the stick image, use <code>-drive file=mullion.img,format=raw</code> in place of <code>-cdrom mullion.iso</code>. Adding <code>-accel kvm</code> on Linux, or <code>-accel whpx</code> on Windows, makes it much faster.</p>
 
-    <p class="note"><strong>Your own programs and games:</strong> copy them onto a FAT or exFAT drive &mdash; or onto the stick's <code>MULLIONLOG</code> partition, which is drive C: &mdash; from media you own.</p>
+    <p class="note"><strong>Your own programs and games:</strong> copy them from media you own onto a FAT or exFAT drive, onto the stick's <code>MULLIONLOG</code> partition, which is drive C:, or across the network from a shared folder.</p>
   </div>
 </section>
 
@@ -234,14 +240,16 @@ sudo dd if=mullion.img of=/dev/sdX bs=4M conv=fsync status=progress</code></pre>
       </div>
       <table class="spec">
         <tbody>
-          <tr><th scope="row">Processor</th><td>x86-64 with SSE2; AVX, XSAVE, NX and SMEP used where present</td></tr>
+          <tr><th scope="row">Processor</th><td>x86-64 with SSE2, every core; AVX, XSAVE, NX and SMEP used where present</td></tr>
           <tr><th scope="row">Firmware</th><td>BIOS and UEFI (Secure Boot off)</td></tr>
           <tr><th scope="row">Display</th><td>VBE and GOP framebuffers, virtio-gpu; whole-number scaling up to 3&times;</td></tr>
           <tr><th scope="row">Storage</th><td>AHCI (SATA), NVMe, legacy ATA, USB sticks</td></tr>
-          <tr><th scope="row">USB</th><td>xHCI and EHCI, hubs, keyboards and mice</td></tr>
-          <tr><th scope="row">Input</th><td>PS/2 keyboard, mouse and touchpad; USB HID</td></tr>
-          <tr><th scope="row">Network</th><td>Intel e1000; Intel Wi-Fi (e.g. Centrino 6205, Wireless 8260)</td></tr>
+          <tr><th scope="row">USB</th><td>xHCI and EHCI, hubs, keyboards and mice; sticks plugged in while it runs</td></tr>
+          <tr><th scope="row">Input</th><td>PS/2 keyboard, mouse and touchpad; USB HID; I2C touchpads (new, not yet tried on a real one)</td></tr>
+          <tr><th scope="row">Wired network</th><td>Intel Gigabit Ethernet, from the e1000 to the I219 family; virtio-net in virtual machines</td></tr>
+          <tr><th scope="row">Wi-Fi</th><td>Intel, e.g. Centrino 6205 and Wireless 8260; Wi-Fi 6, 6E and 7 cards (new, not yet tried on a real one)</td></tr>
           <tr><th scope="row">Sound</th><td>Intel HD Audio, AC'97</td></tr>
+          <tr><th scope="row">Power</th><td>ACPI: power button, battery, mains adapter and lid</td></tr>
           <tr><th scope="row">Printing</th><td>PDF to file; IPP network printers</td></tr>
         </tbody>
       </table>
@@ -261,7 +269,7 @@ sudo dd if=mullion.img of=/dev/sdX bs=4M conv=fsync status=progress</code></pre>
       <div>
         <h3>Signed updates</h3>
         <p>Releases are signed with an Ed25519 key kept offline. A release is believed only if its manifest's signature verifies, every file matches its SHA-256, the version is newer and the manifest has not expired. A release that does not reach the desktop is never confirmed, and the previous system boots again by itself.</p>
-        <p>Saved Wi-Fi passwords are kept encrypted, unlocked by a logon password only you know.</p>
+        <p>Saved Wi-Fi and network passwords are kept encrypted, unlocked by a logon password only you know.</p>
       </div>
     </div>
   </div>
@@ -278,6 +286,10 @@ sudo dd if=mullion.img of=/dev/sdX bs=4M conv=fsync status=progress</code></pre>
       <div>
         <dt>Do I need a copy of Windows&nbsp;3.1?</dt>
         <dd>No. Mullion boots on its own and comes with its own desktop and programs. If you own copies of 1990s Windows programs or DOS games, you can copy them onto a drive and run them.</dd>
+      </div>
+      <div>
+        <dt>Does it run 32-bit programs?</dt>
+        <dd>Some: those written to run on Windows&nbsp;3.1 through Win32s, without threads. Photoshop&nbsp;3 is the one tested so far. Programs that need Windows&nbsp;95 or later do not run.</dd>
       </div>
       <div>
         <dt>Is there an emulator in it?</dt>
