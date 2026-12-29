@@ -1,7 +1,8 @@
-# mullionos.github.io
+# mullion.eu
 
 The website of [Mullion](https://github.com/MullionOS/mullion), served by
-GitHub Pages at <https://mullionos.github.io>.
+GitHub Pages at <https://mullion.eu>; `mullionos.github.io` redirects there.
+The `CNAME` file is what names the domain, so it has to stay.
 
 It is one static page - `index.html` and `style.css` - with its pictures in
 `img/` and one font in `fonts/`. There is no build step, no JavaScript, no
