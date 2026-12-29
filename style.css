@@ -381,7 +381,7 @@ footer {
 }
 footer .cols {
   display: grid;
-  grid-template-columns: 2fr 1fr 1fr;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
   gap: 32px;
 }
 footer h5 { margin: 0 0 8px; color: var(--ink); font: 700 17px/1.3 var(--serif); }
