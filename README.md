@@ -9,6 +9,11 @@ It is one static page - `index.html` and `style.css` - with its pictures in
 analytics, no cookies, and nothing is loaded from any other site. Keep it
 that way: anything the page needs is a file in this repository.
 
+Describes release: v2026.12.8
+
+That line is what the page's text was last checked against. It covers only
+what a release contains, not what is still on Mullion's `dev` branch.
+
 To preview it locally:
 
 ```sh
